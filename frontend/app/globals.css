@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ink text-paper font-body antialiased;
+  }
+  ::selection {
+    @apply bg-accent/30 text-paper;
+  }
+  :focus-visible {
+    outline: 2px solid #7c9eff;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Signature "keycap" element: bevel + press-down interaction */
+  .keycap {
+    @apply relative rounded-key border border-line bg-surface2 shadow-keycap
+      transition-all duration-150 ease-out;
+  }
+  .keycap:hover {
+    @apply shadow-keycap-hover -translate-y-0.5;
+  }
+  .keycap:active {
+    @apply translate-y-0.5 shadow-none;
+  }
+
+  .btn-primary {
+    @apply keycap inline-flex items-center justify-center gap-2 px-5 py-3
+      font-mono text-sm uppercase tracking-wide text-paper bg-accent/10
+      border-accent/40 hover:bg-accent/20;
+  }
+
+  .btn-ghost {
+    @apply keycap inline-flex items-center justify-center gap-2 px-5 py-3
+      font-mono text-sm uppercase tracking-wide text-muted hover:text-paper;
+  }
+
+  .input-field {
+    @apply w-full rounded-key border border-line bg-surface px-4 py-3 text-sm
+      text-paper placeholder:text-muted focus:border-accent/60 focus:outline-none
+      transition-colors;
+  }
+
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.2em] text-accent;
+  }
+}
